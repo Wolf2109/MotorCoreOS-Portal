@@ -1,1 +1,6 @@
-Objaviti sadržaj u root postojećeg GitHub Pages repozitorijuma. Custom domain ostaje status.autodijagnostikalazarevic.rs. Novi linkovi koriste /rn-broj-godina-kod; stari /#TOKEN ostaju podržani. 404.html prikazuje portal na direktnim putanjama, ali HTTP odgovor može biti 404. Prvo ažurirati Firestore pravila iz glavne aplikacije. Postojeći portal dobija novi link klikom Objavi / osveži.
+# Kratki linkovi — Spark
+1. Objaviti kompletna pravila iz firestore.rules.
+2. Ažurirati portal (index.html, 404.html, src i ostalo).
+3. Ažurirati glavnu aplikaciju.
+4. Na svakom aktivnom nalogu kliknuti Objavi / osveži.
+Novi link ima šest nasumičnih alfanumeričkih znakova. Stari 48-znakovni tokeni i 26-znakovni RN linkovi ostaju. Četvoroznakovni linkovi iz neuspele Cloud Functions verzije se zamenjuju, ne rade na Spark planu. Javni get bez list; nema serverskog ograničenja pokušaja. Ne objavljivati osetljive podatke. GitHub Pages 404 fallback može vratiti HTTP 404 iako prikazuje portal.
