@@ -1,0 +1,1 @@
+Objaviti sadržaj ovog direktorijuma u root novog GitHub Pages repozitorijuma. Custom domain: status.autodijagnostikalazarevic.rs. Postojeća Firestore pravila ostaju ista. Linkovi koriste /#TOKEN, token od 48 hex znakova. Stari portal ostaje u glavnoj aplikaciji.
