@@ -106,3 +106,29 @@ main{max-width:760px;padding-inline:clamp(18px,5vw,36px)}
 /* Contact hover: icon only; preserve keyboard focus outline. */
 .contact a:hover{background:none;border-color:transparent;box-shadow:none;color:var(--ink);transform:none}
 @media (hover:hover){.contact a:hover svg{color:var(--accent)}}
+
+@media (prefers-reduced-motion: no-preference) {
+#reviewPage:not([hidden]) .review-emblem circle {stroke-dasharray:126;stroke-dashoffset:126}
+#reviewPage:not([hidden]) .review-emblem path {stroke-dasharray:28;stroke-dashoffset:28}
+#reviewPage.checkmark-ready .review-emblem circle {animation:reviewEmblemDraw .48s ease-out forwards}
+#reviewPage.checkmark-ready .review-emblem path {animation:reviewEmblemDraw .34s ease-out .46s forwards}
+#reviewPage.checkmark-ready .review-emblem svg {transform-origin:center;animation:reviewEmblemPop .32s ease-in-out .78s both}
+}
+@keyframes reviewEmblemDraw {to {stroke-dashoffset:0}}
+@keyframes reviewEmblemPop {0%,100% {transform:scale(1)} 50% {transform:scale(1.07)}}
+
+/* Decorative rating animation, synchronized with the visible review page. */
+.rating-star{display:inline-block;position:relative;transform-origin:center}
+#reviewPage:not([hidden]) .rating-star{color:var(--rating-empty,#77747b)}
+.rating-star::after{content:"★";position:absolute;inset:0;color:#d9ad54;clip-path:inset(0 100% 0 0)}
+:root[data-theme=light] .rating-star::after{color:#9b6b13}
+#reviewPage.checkmark-ready .rating-star{animation:ratingStarPop .32s ease-out var(--star-delay) both}
+#reviewPage.checkmark-ready .rating-star::after{animation:ratingStarFill .24s ease-out var(--star-delay) both}
+.rating-star:nth-child(1){--star-delay:1.10s}
+.rating-star:nth-child(2){--star-delay:1.24s}
+.rating-star:nth-child(3){--star-delay:1.38s}
+.rating-star:nth-child(4){--star-delay:1.52s}
+.rating-star:nth-child(5){--star-delay:1.66s}
+@keyframes ratingStarFill{to{clip-path:inset(0 0 0 0)}}
+@keyframes ratingStarPop{0%,100%{transform:scale(1)}55%{transform:scale(1.13)}}
+@media(prefers-reduced-motion:reduce){#reviewPage.checkmark-ready .rating-star,#reviewPage.checkmark-ready .rating-star::after{animation:none} .rating-star::after{clip-path:none}}
