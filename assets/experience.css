@@ -1,0 +1,51 @@
+@media screen {
+#record .vehicle-card{padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--glass);box-shadow:0 12px 36px #00000012;margin-bottom:18px}
+#record .progress{order:-0;padding:22px 0 26px}#record .review{order:2}#record .actions{order:3}
+#record .progress h2{margin-bottom:24px}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative;isolation:isolate;--advance:0%;--step-color:var(--accent)}
+.steps[data-status=in_progress],.steps[data-status=waiting]{--advance:50%}.steps[data-status=waiting]{--step-color:var(--amber)}.steps[data-status=done],.steps[data-status=delivered]{--advance:100%;--step-color:var(--green)}
+.steps::before,.steps::after{content:'';position:absolute;top:19px;left:16.6667%;height:3px;border-radius:4px;z-index:-1}.steps::before{width:66.6667%;background:var(--line)}.steps::after{width:calc(var(--advance) * .666667);background:var(--step-color);transition:width .65s cubic-bezier(.2,.8,.2,1)}
+#record .steps li,#record .steps li:last-child{padding:52px 3px 0;text-align:center;min-height:0;font-size:clamp(11px,2.8vw,14px);line-height:1.35;overflow-wrap:anywhere}.steps li:before{display:none}.steps li:after{left:50%;top:0;transform:translateX(-50%);width:40px;height:40px;box-sizing:border-box;line-height:37px;background:var(--bg);border:2px solid var(--line);font-size:15px;font-weight:700;content:attr(data-step)}.steps li.on:after{content:'✓';background:var(--green-bg);border-color:var(--green);color:var(--green)}.steps li[aria-current]:not(:last-child):after{content:attr(data-step);color:var(--step-color);border-color:var(--step-color);background:var(--bg);box-shadow:0 0 0 5px color-mix(in srgb,var(--step-color) 15%,transparent)}.steps li[aria-current]{color:var(--step-color)}
+.status-note{margin:22px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--glass);line-height:1.55!important}.progress-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-8px 0 20px;color:var(--mut);font-size:12px}.progress-meta strong{color:var(--ink);font-weight:650}.status-row #state{padding:8px 12px!important;border:1px solid var(--line)!important;border-radius:999px;background:var(--glass)!important}.contact a{border:1px solid var(--line);border-radius:14px;background:var(--glass);min-height:78px}.contact a:hover{border-color:var(--accent);background:var(--glass)}.actions #printService{min-height:48px}.intro p{max-width:460px}.review-link{border-radius:12px}.support .contact-details{line-height:1.7}.sk-horizontal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}.sk-horizontal .sk-dot,.sk-horizontal .sk-bar{margin:8px auto}.sk-horizontal .sk-bar{width:80%}
+@media(prefers-reduced-motion:no-preference){#record:not([hidden]){animation:none}#record:not([hidden])>.vehicle-card,#record:not([hidden])>section,#record:not([hidden])>.review,#record:not([hidden])>.actions{animation:portal-enter .48s cubic-bezier(.2,.8,.2,1) both}#record:not([hidden])>.progress{animation-delay:.07s}#record:not([hidden])>#workSection{animation-delay:.13s}#record:not([hidden])>#priceSection{animation-delay:.19s}#record:not([hidden])>.review{animation-delay:.22s}.steps li[aria-current]:not(:last-child):after{animation:portal-pulse 1.8s ease-out 3}.steps.changed::after{animation:portal-line .7s ease-out}.contact a,#printService,.review-link{transition:transform .18s,border-color .18s,background .18s}.contact a:active,#printService:active,.review-link:active{transform:scale(.97)}@keyframes portal-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes portal-pulse{50%{box-shadow:0 0 0 8px transparent}}@keyframes portal-line{from{opacity:.25}to{opacity:1}}}
+@media(prefers-reduced-motion:reduce){.steps::after{transition:none}}
+}
+@media print{.progress-meta{display:none}}
+
+/* Open canvas and precise segmented progress connectors. */
+@media screen {
+#record .vehicle-card,#record section,#record .review{background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding-inline:0}
+#record .vehicle-card{margin-bottom:0;padding-block:8px 24px}
+#record section,#record .review{border-top:1px solid var(--line)}
+#record .status-note{background:none;border:0;border-radius:0;padding:0;margin:22px 0 0}
+#record .status-row #state{background:none!important;border:0!important;padding:0!important;border-radius:0}
+#record .status-row #state[data-status=in_progress]{color:var(--accent)}
+#record .status-row #state[data-status=waiting]{color:var(--amber)}
+#record .status-row #state[data-status=done],#record .status-row #state[data-status=delivered]{color:var(--green)}
+.contact a,.contact a:hover{background:none;border:0;box-shadow:none}
+.steps::before,.steps::after{display:none}
+#record .steps li{--node:40px;--connector:var(--line)}
+#record .steps li:not(:last-child)::before{display:block;content:'';position:absolute;top:19px;left:calc(50% + var(--node)/2 + 5px);width:calc(100% - var(--node) - 10px);height:2px;bottom:auto;border-radius:2px;background:var(--connector);z-index:-1}
+#record .steps li.on:not([aria-current]):not(:last-child)::before{--connector:var(--step-color)}
+#record .steps li.on::after{background:transparent}
+#record .steps li[aria-current]:not(:last-child)::after{background:transparent;box-shadow:none}
+#record .steps li[aria-current]:last-child::after{color:var(--green);border-color:var(--green)}
+#record #vehicleBrand{position:relative;isolation:isolate}
+#record #vehicleBrand::before{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--accent);opacity:0;pointer-events:none;z-index:-1}
+#record .actions #printService{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:8px;padding:10px 4px;color:var(--ink);font-weight:600;min-height:44px}
+#record .actions #printService:hover{background:none;color:var(--accent)}
+#record .actions #printService svg{color:currentColor;width:20px;height:20px}
+@media(max-width:420px){#record .actions{align-items:flex-start;flex-direction:column;gap:4px}#record .actions #printService{width:auto;justify-content:flex-start}}
+@media(prefers-reduced-motion:no-preference){
+#record .steps li[aria-current]:not(:last-child)::after{animation:clean-step-pulse 2.4s ease-out infinite}
+#record .steps.changed li.on:not([aria-current]):not(:last-child)::before{transform-origin:left;animation:clean-line .65s ease-out both}
+
+#record .vehicle-card:has(#state[data-status=waiting]) #vehicleBrand::before{border-color:var(--amber)}
+@keyframes clean-vehicle-pulse{0%{opacity:.45;transform:scale(.88)}75%,100%{opacity:0;transform:scale(1.32)}}
+@keyframes clean-step-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--step-color) 35%,transparent)}75%,100%{box-shadow:0 0 0 9px transparent}}
+@keyframes clean-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+}
+
+@media screen{#record #vehicleBrand::before{display:none!important;animation:none!important}}
+
+@media screen{#record #vehicleBrand::before{display:none!important;animation:none!important}}

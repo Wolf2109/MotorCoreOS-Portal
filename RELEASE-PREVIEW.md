@@ -1,0 +1,2 @@
+# Portal – razvojni pregled 1
+Dodata opcija štampe ili čuvanja pregleda trenutno dostupnog radnog naloga kao PDF kroz sistemski dijalog. Nema novih javnih podataka, promena Firebase pravila ili prava pristupa. Izmena je u index.html i 404.html. JavaScript sintaksa proverena; štampa u browseru i produkcijski Firebase nisu testirani. Nije implementirana trajna servisna knjižica niti odobravanje predračuna.
